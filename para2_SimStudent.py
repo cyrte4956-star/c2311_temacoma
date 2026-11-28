@@ -53,8 +53,10 @@ class Student:
 
 
 first_stud = Student(name="tema")
+second_stud = Student(name="oleckayyy")
 
 for day in range(365):
-    if not first_stud.alive:
-        break
-    first_stud.live(day)
+    if first_stud.alive:
+     first_stud.live(day)
+    if second_stud.alive:
+     second_stud.live(day)
