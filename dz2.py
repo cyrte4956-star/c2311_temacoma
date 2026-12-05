@@ -35,7 +35,7 @@ class Student:
             print("depression")
             self.alive = False
         elif self.progress > 5:
-            print("passed externall")
+            print("passed external")
             self.alive = False
 
     def end_of_day(self):
