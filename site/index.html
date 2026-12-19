@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ERA ЖАЛЮЗІ — салон-магазин жалюзі та ролет у Чернігові. Виготовлення, замір, встановлення та ремонт.">
+    <title>ERA ЖАЛЮЗІ | Каталог продукції</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="https://www.google.com/maps/search/?api=1&query=ERA+Жалюзі+Чернігів"
+       class="logo"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Знайти нас на Google Картах">
+        <img src="images/logo/logo.png" alt="ERA ЖАЛЮЗІ">
+        <span>ERA ЖАЛЮЗІ</span>
+    </a>
+
+    <nav class="navigation">
+        <a href="#home" class="active-link">Головна</a>
+        <a href="#products" id="productsLink">Товари</a>
+        <a href="#" id="aboutLink">Про нас</a>
+        <a href="#social">Соцмережі</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+
+    <a href="#contacts" class="header-button">Зв'язатися</a>
+    <button class="menu-toggle" aria-label="Відкрити меню">☰</button>
+</header>
+
+<!-- ГОЛОВНА -->
+
+<main id="homePage">
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="overline">ERA COLLECTION</span>
+            <h1>Стиль починається<br>з деталей.</h1>
+            <p>
+                Сучасні жалюзі та ролети, які створюють затишок
+                і доповнюють ваш інтер'єр.
+            </p>
+            <button class="gold-button open-catalog">
+                Переглянути каталог <span>→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ТОВАРИ -->
+
+    <section class="products section" id="products">
+        <div class="section-heading">
+            <span class="overline">НАШ АСОРТИМЕНТ</span>
+            <h2>Каталог продукції</h2>
+            <p>Знайдіть ідеальне рішення для вашого інтер'єру.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <article class="product-card">
+                <div class="product-info">
+                    <span>01 / РОЛЕТИ</span>
+                    <h3>Ролети День-Ніч</h3>
+                    <p>Комфортне регулювання світла та приватності.</p>
+                    <button class="text-button open-catalog">
+                        Дізнатися більше →
+                    </button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-info">
+                    <span>02 / ЖАЛЮЗІ</span>
+                    <h3>Горизонтальні жалюзі</h3>
+                    <p>Лаконічність, практичність та сучасний вигляд.</p>
+                    <button class="text-button open-catalog">
+                        Дізнатися більше →
+                    </button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-info">
+                    <span>03 / ДИЗАЙН</span>
+                    <h3>Римські штори</h3>
+                    <p>Елегантне доповнення вашого простору.</p>
+                    <button class="text-button open-catalog">
+                        Дізнатися більше →
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="catalog-more">
+            <button class="gold-button open-catalog">
+                Усі товари каталогу →
+            </button>
+        </div>
+    </section>
+
+    <!-- СОЦМЕРЕЖІ -->
+
+    <section class="social section" id="social">
+        <div class="section-heading">
+            <span class="overline">ERA ONLINE</span>
+            <h2>Ми в соціальних мережах</h2>
+            <p>Слідкуйте за нашими роботами та новинками.</p>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/era_jaluzi_chernihiv/" target="_blank" rel="noopener">
+                Instagram →
+            </a>
+            <a href="https://www.facebook.com/61578716946056/videos/" target="_blank" rel="noopener">
+                Facebook →
+            </a>
+            <a href="https://www.tiktok.com/@tetyana_shinkarenko" target="_blank" rel="noopener">
+                TikTok →
+            </a>
+        </div>
+    </section>
+
+    <!-- КОНТАКТИ -->
+
+    <section class="contacts section" id="contacts">
+        <div class="section-heading">
+            <span class="overline">МИ НА ЗВ'ЯЗКУ</span>
+            <h2>Створимо затишок разом?</h2>
+            <p>Залиште заявку, і ми допоможемо підібрати жалюзі.</p>
+        </div>
+
+        <form class="contact-form"
+              action="https://formsubmit.co/artemissfayl@gmail.com"
+              method="POST">
+
+            <input type="text" name="name" placeholder="Ваше ім'я" required>
+            <input type="tel" name="phone" placeholder="Номер телефону" required>
+
+            <select name="product" id="orderProduct" required>
+                <option value="">Оберіть продукцію</option>
+            </select>
+
+            <textarea name="message" id="orderMessage"
+                      placeholder="Ваше повідомлення"></textarea>
+
+            <input type="hidden" name="_subject" value="Нова заявка ERA ЖАЛЮЗІ">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="true">
+
+            <input type="text" name="_honey"
+                   class="honey-field"
+                   tabindex="-1"
+                   autocomplete="off">
+
+            <button type="submit" class="gold-button">
+                Надіслати заявку →
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<!-- ОКРЕМА СТОРІНКА ПРО НАС -->
+
+<main id="aboutPage" class="about-page hidden">
+
+    <section class="about-page-header">
+        <button class="back-home">← На головну</button>
+
+        <span class="overline">ERA ЖАЛЮЗІ</span>
+        <h1>Про нашу компанію</h1>
+
+        <p>
+            Створюємо комфорт та затишок
+            у кожному інтер'єрі.
+        </p>
+    </section>
+
+    <section class="about-page-content">
+
+        <!-- ПРО КОМПАНІЮ -->
+
+        <div class="about-intro-card">
+            <span class="overline">ХТО МИ</span>
+
+            <h2>ERA — комфорт у кожній деталі.</h2>
+
+            <p>
+                ERA ЖАЛЮЗІ — салон-магазин жалюзі та ролет у Чернігові.
+                Ми спеціалізуємося на виготовленні сонцезахисних систем
+                на замовлення для квартир, приватних будинків та офісів.
+                Допомагаємо підібрати оптимальне рішення для кожного
+                приміщення, враховуючи особливості вікон, інтер'єру
+                та побажання клієнта.
+            </p>
+        </div>
+
+        <!-- НАШ АСОРТИМЕНТ -->
+
+        <div class="about-intro-card">
+            <span class="overline">НАШ АСОРТИМЕНТ</span>
+
+            <h2>Рішення для кожного інтер'єру</h2>
+
+            <p>
+                У нашому асортименті представлені тканинні ролети,
+                системи «День-Ніч», вертикальні та горизонтальні
+                жалюзі, а також плісе. Ми допоможемо обрати
+                відповідний варіант за кольором, матеріалом,
+                дизайном та функціональністю.
+            </p>
+        </div>
+
+        <!-- НАШІ ПОСЛУГИ -->
+
+        <div class="section-heading about-services-heading">
+            <span class="overline">ЩО МИ ПРОПОНУЄМО</span>
+            <h2>Наші послуги</h2>
+            <p>Повний супровід — від вибору до встановлення.</p>
+        </div>
+
+        <div class="about-page-grid">
+
+            <article class="about-page-card">
+                <span>01</span>
+                <div class="about-page-icon">✦</div>
+                <h3>Індивідуальний підхід</h3>
+                <p>
+                    Допомагаємо підібрати вироби відповідно
+                    до інтер'єру, побажань та бюджету.
+                </p>
+            </article>
+
+            <article class="about-page-card">
+                <span>02</span>
+                <div class="about-page-icon">⌂</div>
+                <h3>Заміри</h3>
+                <p>
+                    Допомагаємо визначити точні розміри
+                    майбутніх виробів.
+                </p>
+            </article>
+
+            <article class="about-page-card">
+                <span>03</span>
+                <div class="about-page-icon">✧</div>
+                <h3>Виготовлення</h3>
+                <p>
+                    Виготовляємо жалюзі та ролети
+                    відповідно до індивідуальних замовлень.
+                </p>
+            </article>
+
+            <article class="about-page-card">
+                <span>04</span>
+                <div class="about-page-icon">↗</div>
+                <h3>Встановлення</h3>
+                <p>
+                    Виконуємо монтаж готових виробів
+                    у Чернігові та області.
+                </p>
+            </article>
+
+            <article class="about-page-card">
+                <span>05</span>
+                <div class="about-page-icon">↻</div>
+                <h3>Ремонт</h3>
+                <p>
+                    Ремонтуємо та обслуговуємо старі жалюзі,
+                    допомагаємо відновити їхню роботу.
+                </p>
+            </article>
+
+            <article class="about-page-card">
+                <span>06</span>
+                <div class="about-page-icon">♡</div>
+                <h3>Комплектуючі</h3>
+                <p>
+                    Допомагаємо підібрати необхідні комплектуючі
+                    для жалюзі та ролет.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- ІНФОРМАЦІЯ -->
+
+        <div class="about-page-info">
+
+            <div>
+                <span class="overline">НАША РОБОТА</span>
+                <h2>Працюємо для вашого затишку</h2>
+                <p>
+                    Працюємо з клієнтами у Чернігові та Чернігівській
+                    області. Допомагаємо на кожному етапі:
+                    від вибору виробу до його встановлення.
+                </p>
+            </div>
+
+            <div class="about-page-address">
+                <span>НАШІ АДРЕСИ</span>
+                <p>м. Чернігів, просп. Левка Лук'яненка, 62</p>
+                <p>м. Чернігів, просп. Перемоги, 127</p>
+            </div>
+
+            <div class="about-page-address">
+                <span>ТЕЛЕФОН</span>
+                <a href="tel:+380989317928">
+                    +38 (098) 931-79-28
+                </a>
+                <p>Тетяна</p>
+            </div>
+
+        </div>
+
+        <!-- ВАРТІСТЬ -->
+
+        <div class="about-intro-card">
+            <span class="overline">ВАРТІСТЬ</span>
+            <h2>Доступні рішення для ваших вікон</h2>
+            <p>
+                Вартість залежить від типу виробу, матеріалу,
+                розмірів та комплектації. Наприклад, вертикальні
+                жалюзі з шириною ламелі 127 мм та тканиною
+                «Шантунг 0802» — від 1000 грн/м².
+                Для уточнення вартості звертайтеся до нас.
+            </p>
+        </div>
+
+        <!-- СОЦМЕРЕЖІ -->
+
+        <div class="about-intro-card">
+            <span class="overline">ERA ONLINE</span>
+            <h2>Ми в соціальних мережах</h2>
+            <p>
+                Слідкуйте за нашими роботами, новинками
+                та прикладами оформлення вікон.
+            </p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/era_jaluzi_chernihiv/" target="_blank" rel="noopener">
+                    Instagram →
+                </a>
+                <a href="https://www.facebook.com/61578716946056/videos/" target="_blank" rel="noopener">
+                    Facebook →
+                </a>
+                <a href="https://www.tiktok.com/@tetyana_shinkarenko" target="_blank" rel="noopener">
+                    TikTok →
+                </a>
+            </div>
+        </div>
+
+        <!-- ЗВ'ЯЗОК -->
+
+        <div class="about-page-bottom">
+            <h2>Маєте запитання?</h2>
+            <p>
+                Зв'яжіться з нами — допоможемо
+                підібрати потрібні вироби для ваших вікон.
+            </p>
+            <a href="#contacts" class="gold-button about-contact-button">
+                Зв'язатися з нами →
+            </a>
+        </div>
+
+    </section>
+</main>
+
+<!-- КАТАЛОГ -->
+
+<main id="catalogPage" class="catalog-page hidden">
+
+    <section class="catalog-header">
+        <button class="back-home">← На головну</button>
+        <span class="overline">ERA COLLECTION</span>
+        <h1>Каталог продукції</h1>
+        <p>Всі рішення для ваших вікон в одному місці.</p>
+
+        <div class="catalog-search">
+            <input type="search" id="catalogSearch"
+                   placeholder="Пошук жалюзі та штор...">
+            <span>⌕</span>
+        </div>
+    </section>
+
+    <section class="catalog-content">
+        <div class="catalog-top">
+            <div>
+                <span class="overline">НАШ АСОРТИМЕНТ</span>
+                <h2>Оберіть потрібний виріб</h2>
+            </div>
+            <span id="productCount" class="product-count"></span>
+        </div>
+
+        <div id="categoryFilters" class="category-filters"></div>
+        <div id="catalogGrid" class="catalog-grid"></div>
+
+        <div id="noProducts" class="no-products hidden">
+            <h3>Нічого не знайдено</h3>
+            <p>Спробуйте змінити пошуковий запит.</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- ДЕТАЛЬНА СТОРІНКА -->
+
+<main id="detailPage" class="detail-page hidden">
+    <section class="detail-container">
+        <button class="back-catalog">← Назад до каталогу</button>
+        <div id="detailContent"></div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <a href="#home" class="logo">
+        <img src="images/logo/logo.png" alt="ERA Logo" class="logo-image">
+        <span class="logo-text">
+            <strong>ERA</strong>
+            <small>ЖАЛЮЗІ</small>
+        </span>
+    </a>
+
+    <p>© 2026 ERA ЖАЛЮЗІ. Усі права захищені.</p>
+    <a href="#home" class="up-button">↑</a>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
