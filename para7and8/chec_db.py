@@ -1,9 +1,9 @@
 import sqlite3
 
-conn = sqlite3.connect("test.db")
+conn = sqlite3.connect("deals.db")
 cursor = conn.cursor()
 
-cursor.execute('SELECT * FROM products')
+cursor.execute("SELECT * FROM products")
 
 rows = cursor.fetchall()
 print(len(rows))
