@@ -6,7 +6,7 @@ import random
 import math
 from functools import partial
 
-SAVE_FILE = "face/save_state.json"
+SAVE_FILE = "ascii_face/save_state.json"
 
 RARITY_COLORS = {
     "Consumer": "#bfbfbf",
