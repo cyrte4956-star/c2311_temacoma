@@ -34,9 +34,9 @@
 
 <main id="homePage">
 
-    <section class="hero" id="home">
+    <section class="hero hero--3d" id="home">
         <div class="hero-content">
-            <span class="overline">ERA COLLECTION</span>
+            <span class="overline">КОЛЕКЦІЯ ERA</span>
             <h1>Стиль починається<br>з деталей.</h1>
             <p>
                 Сучасні жалюзі та ролети, які створюють затишок
@@ -45,6 +45,17 @@
             <button class="gold-button open-catalog">
                 Переглянути каталог <span>→</span>
             </button>
+        </div>
+
+        <div class="hero3d" aria-label="3D-модель алюмінієвих жалюзі">
+            <div class="bl3d-stage"></div>
+            <div class="v3d-controls">
+                <label>Зібрано ↔ розібрано
+                    <input type="range" min="0" max="1000" value="0">
+                </label>
+                <button type="button" data-z="1.2" aria-label="Наблизити">+</button>
+                <button type="button" data-z="0.833" aria-label="Віддалити">−</button>
+            </div>
         </div>
     </section>
 
@@ -63,8 +74,8 @@
                     <span>01 / РОЛЕТИ</span>
                     <h3>Ролети День-Ніч</h3>
                     <p>Комфортне регулювання світла та приватності.</p>
-                    <button class="text-button open-catalog">
-                        Дізнатися більше →
+                    <button class="text-button" data-product="4">
+                        Відкрити 3D-модель →
                     </button>
                 </div>
             </article>
@@ -74,8 +85,8 @@
                     <span>02 / ЖАЛЮЗІ</span>
                     <h3>Горизонтальні жалюзі</h3>
                     <p>Лаконічність, практичність та сучасний вигляд.</p>
-                    <button class="text-button open-catalog">
-                        Дізнатися більше →
+                    <button class="text-button" data-product="1">
+                        Відкрити 3D-модель →
                     </button>
                 </div>
             </article>
@@ -85,8 +96,8 @@
                     <span>03 / ДИЗАЙН</span>
                     <h3>Римські штори</h3>
                     <p>Елегантне доповнення вашого простору.</p>
-                    <button class="text-button open-catalog">
-                        Дізнатися більше →
+                    <button class="text-button" data-product="5">
+                        Відкрити 3D-модель →
                     </button>
                 </div>
             </article>
@@ -103,7 +114,7 @@
 
     <section class="social section" id="social">
         <div class="section-heading">
-            <span class="overline">ERA ONLINE</span>
+            <span class="overline">ERA В МЕРЕЖІ</span>
             <h2>Ми в соціальних мережах</h2>
             <p>Слідкуйте за нашими роботами та новинками.</p>
         </div>
@@ -323,7 +334,7 @@
 
 
         <div class="about-intro-card">
-            <span class="overline">ERA ONLINE</span>
+            <span class="overline">ERA В МЕРЕЖІ</span>
             <h2>Ми в соціальних мережах</h2>
             <p>
                 Слідкуйте за нашими роботами, новинками
@@ -363,7 +374,7 @@
 
     <section class="catalog-header">
         <button class="back-home">← На головну</button>
-        <span class="overline">ERA COLLECTION</span>
+        <span class="overline">КОЛЕКЦІЯ ERA</span>
         <h1>Каталог продукції</h1>
         <p>Всі рішення для ваших вікон в одному місці.</p>
 
@@ -416,7 +427,10 @@
     <a href="#home" class="up-button">↑</a>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="viewer3d.js"></script>
 <script src="script.js"></script>
+<script src="hero3d.js"></script>
 
 </body>
 </html>

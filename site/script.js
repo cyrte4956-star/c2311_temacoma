@@ -929,6 +929,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailContent.innerHTML = `
 
+            <h2 class="v3d-title">${product.name}</h2>
+            <div class="v3d" id="detailViewer"></div>
+
             <div class="detail-layout">
 
                 <div class="detail-gallery">
@@ -946,7 +949,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="detail-info">
 
                     <span class="detail-category">
-                        ${product.group.toUpperCase()} / ERA COLLECTION
+                        ${product.group.toUpperCase()} / КОЛЕКЦІЯ ERA
                     </span>
 
                     <h1>${product.name}</h1>
@@ -993,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <div class="detail-extra">
 
-                <span class="overline">ERA COLLECTION</span>
+                <span class="overline">КОЛЕКЦІЯ ERA</span>
 
                 <h2>Детальна інформація про виріб</h2>
 
@@ -1016,6 +1019,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         `;
 
+
+        const viewer = createViewer(
+            document.getElementById('detailViewer'),
+            product.id,
+            colorValues[selectedColor]
+        );
 
         function renderGallery() {
 
@@ -1049,6 +1058,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     .textContent = selectedColor;
 
                 renderGallery();
+                viewer.setColor(colorValues[selectedColor]);
 
             });
 
@@ -1325,6 +1335,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     createFilters();
     renderCatalog();
+
+
+    document.querySelectorAll('[data-product]').forEach(button => {
+        button.addEventListener('click', () => openProduct(Number(button.dataset.product)));
+    });
 
     document.body.classList.add('page-loaded');
 
