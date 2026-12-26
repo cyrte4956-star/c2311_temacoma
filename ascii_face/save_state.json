@@ -1,0 +1,15 @@
+{
+  "balance": 2250,
+  "inventory": [
+    {
+      "id": 10,
+      "name": "P90 | Shapewood",
+      "rarity": "Consumer",
+      "price": 12
+    }
+  ],
+  "bp_xp": 25,
+  "bp_level": 0,
+  "claimed_bp": [],
+  "owned_cases": {}
+}

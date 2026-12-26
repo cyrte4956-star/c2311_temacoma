@@ -1,9 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ==========================================
-    // 1. КАТАЛОГ ТОВАРІВ
-    // ==========================================
-
     const products = [
 
         {
@@ -421,10 +417,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
 
-    // ==========================================
-    // 2. ФОТОГРАФІЇ ТОВАРІВ З ПАПОК
-    // ==========================================
-
     const productImageConfig = {
         1: {
             folder: 'images/blinds/horizontal',
@@ -542,9 +534,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ==========================================
-    // 3. КОЛЬОРИ
-    // ==========================================
 
     const colorValues = {
         'Білий': '#f7f7f4',
@@ -573,9 +562,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 
-    // ==========================================
-    // 4. ЕЛЕМЕНТИ СТОРІНКИ
-    // ==========================================
 
     const homePage = document.getElementById('homePage');
     const catalogPage = document.getElementById('catalogPage');
@@ -603,10 +589,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let activeCategory = 'all';
 
-
-    // ==========================================
-    // 5. ПЕРЕХОДЫ МЕЖДУ СТРАНИЦАМИ
-    // ==========================================
 
     function showPage(page) {
 
@@ -702,10 +684,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ==========================================
-    // 6. МОБИЛЬНОЕ МЕНЮ
-    // ==========================================
-
     menuButton.addEventListener('click', () => {
 
         navigation.classList.toggle('active');
@@ -724,9 +702,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ==========================================
-    // 7. КНОПКИ КАТАЛОГА И НАВИГАЦИИ
-    // ==========================================
 
     document.querySelectorAll('.open-catalog').forEach(button => {
 
@@ -753,7 +728,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // Все кнопки возврата на главную
 
     document.querySelectorAll('.back-home').forEach(button => {
 
@@ -779,9 +753,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 8. ФІЛЬТРИ КАТЕГОРІЙ
-    // ==========================================
 
     const categories = [
         ...new Set(products.map(product => product.category))
@@ -833,9 +804,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 9. КАРТКИ КАТАЛОГУ
-    // ==========================================
 
     function renderCatalog() {
 
@@ -913,9 +881,6 @@ document.addEventListener('DOMContentLoaded', () => {
     searchInput.addEventListener('input', renderCatalog);
 
 
-    // ==========================================
-    // 10. ФОТОГАЛЕРЕЯ
-    // ==========================================
 
     function getProductGallery(product, color) {
 
@@ -924,9 +889,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ==========================================
-    // 11. ПОДРОБНАЯ СТРАНИЦА ИЗДЕЛИЯ
-    // ==========================================
 
     function renderProductDetails(product) {
 
@@ -967,6 +929,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailContent.innerHTML = `
 
+            <h2 class="v3d-title">${product.name}</h2>
+            <div class="v3d" id="detailViewer"></div>
+
             <div class="detail-layout">
 
                 <div class="detail-gallery">
@@ -984,7 +949,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="detail-info">
 
                     <span class="detail-category">
-                        ${product.group.toUpperCase()} / ERA COLLECTION
+                        ${product.group.toUpperCase()} / КОЛЕКЦІЯ ERA
                     </span>
 
                     <h1>${product.name}</h1>
@@ -1031,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <div class="detail-extra">
 
-                <span class="overline">ERA COLLECTION</span>
+                <span class="overline">КОЛЕКЦІЯ ERA</span>
 
                 <h2>Детальна інформація про виріб</h2>
 
@@ -1055,7 +1020,11 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
 
-        // ВІДОБРАЖЕННЯ ФОТО ВИБРАНОГО КОЛЬОРУ
+        const viewer = createViewer(
+            document.getElementById('detailViewer'),
+            product.id,
+            colorValues[selectedColor]
+        );
 
         function renderGallery() {
 
@@ -1070,7 +1039,6 @@ document.addEventListener('DOMContentLoaded', () => {
         renderGallery();
 
 
-        // ПЕРЕКЛЮЧЕННЯ КОЛЬОРІВ
 
         detailContent.querySelector('.detail-colors')
             .addEventListener('click', event => {
@@ -1090,11 +1058,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     .textContent = selectedColor;
 
                 renderGallery();
+                viewer.setColor(colorValues[selectedColor]);
 
             });
 
 
-        // ЗАКАЗ ИЗДЕЛИЯ С ВЫБРАННЫМ ЦВЕТОМ
 
         function orderSelectedProduct() {
 
@@ -1134,9 +1102,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // ==========================================
-    // 12. СПИСОК ТОВАРІВ В ФОРМЕ
-    // ==========================================
 
     products.forEach(product => {
 
@@ -1157,10 +1122,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     orderProduct.appendChild(otherOption);
 
-
-    // ==========================================
-    // 13. ПРОВЕРКА ФОРМЫ
-    // ==========================================
 
     const inputs = contactForm.querySelectorAll(
         'input:not([type="hidden"]), select, textarea'
@@ -1207,9 +1168,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 14. НАВИГАЦИЯ ПО ГЛАВНОЙ И КОНТАКТАМ
-    // ==========================================
 
     navigation.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -1248,8 +1206,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // Кнопки перехода к контактам со страницы "Про нас"
-    // и из верхней части сайта
 
     document.querySelectorAll(
         '.about-contact-button, .header-button'
@@ -1278,9 +1234,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 15. ПОДСВЕТКА АКТИВНОГО РАЗДЕЛА
-    // ==========================================
 
     const sections = document.querySelectorAll(
         '#homePage section[id]'
@@ -1319,9 +1272,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 16. ЭФФЕКТ ШАПКИ
-    // ==========================================
 
     window.addEventListener('scroll', () => {
 
@@ -1333,9 +1283,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 17. КНОПКА НАВЕРХ
-    // ==========================================
 
     document.querySelector('.up-button')
         .addEventListener('click', event => {
@@ -1358,9 +1305,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
 
-    // ==========================================
-    // 18. КНОПКИ НАЗАД В БРАУЗЕРЕ
-    // ==========================================
 
     window.addEventListener('popstate', event => {
 
@@ -1388,12 +1332,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==========================================
-    // 19. СТАРТОВАЯ НАСТРОЙКА
-    // ==========================================
 
     createFilters();
     renderCatalog();
+
+
+    document.querySelectorAll('[data-product]').forEach(button => {
+        button.addEventListener('click', () => openProduct(Number(button.dataset.product)));
+    });
 
     document.body.classList.add('page-loaded');
 

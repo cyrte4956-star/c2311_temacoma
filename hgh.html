@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Вертикальні жалюзі</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --bg-alt: #ebe7df;
+      --surface: rgba(255, 255, 255, 0.72);
+      --text: #1c1b19;
+      --muted: #66625a;
+      --border: rgba(28, 27, 25, 0.12);
+      --accent: #7a5c43;
+      --accent-hover: #614732;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 70% 25%, #fdfcfa 0%, #f1ede6 55%, #e5dfd5 100%);
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Fixed 3D Canvas Layer */
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .webgl-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, #f3efe8 0%, #d9d0c1 50%, #c8beb0 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem clamp(1.5rem, 5vw, 4rem);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(245, 243, 239, 0.55);
+      border-bottom: 1px solid rgba(28, 27, 25, 0.06);
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Sections */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    section {
+      padding: clamp(4.5rem, 10vh, 7.5rem) clamp(1.5rem, 6vw, 5rem);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 6rem;
+    }
+
+    .hero-content {
+      max-width: 520px;
+      padding: 2.25rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+      line-height: 1.04;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-swatches {
+      margin-top: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-swatches-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .swatch-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-dot.active {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    /* Scroll-driven features */
+    .story-section {
+      padding-top: 4rem;
+      padding-bottom: 6rem;
+    }
+
+    .story-step {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .story-card {
+      max-width: 440px;
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .story-step.right {
+      justify-content: flex-end;
+    }
+
+    .story-card h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .story-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    /* Feature Grid */
+    .section-header {
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .feature-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.65rem;
+      font-weight: 500;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    /* Color Configurator Section */
+    .colors-panel {
+      display: grid;
+      grid-template-columns: minmax(280px, 480px);
+      gap: 2rem;
+    }
+
+    .config-card {
+      padding: 2.25rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .color-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .color-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .color-btn:hover {
+      background: #fff;
+      border-color: rgba(28, 27, 25, 0.25);
+    }
+
+    .color-btn.active {
+      border-color: var(--text);
+      background: #fff;
+      font-weight: 500;
+    }
+
+    .color-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .color-chip {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .color-code {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .angle-control {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .angle-control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Specs Table */
+    .specs-wrap {
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1.15rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    tr:last-child th, tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 400;
+      width: 44%;
+    }
+
+    td {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Final CTA */
+    .cta-section {
+      text-align: center;
+      padding: 6rem clamp(1.5rem, 6vw, 5rem) 7rem;
+    }
+
+    .cta-card {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 2.5rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .cta-card h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .cta-card p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero-content { max-width: 100%; }
+      .story-step.right { justify-content: flex-start; }
+      th, td { padding: 0.95rem 1rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container" aria-hidden="true"></div>
+  <div id="webgl-fallback" class="webgl-fallback">Ваш пристрій не підтримує WebGL — відображається спрощений вигляд.</div>
+
+  <header>
+    <a href="#" class="logo">AURA Blinds</a>
+    <nav>
+      <a href="#story">Огляд</a>
+      <a href="#features">Переваги</a>
+      <a href="#colors">Кольори</a>
+      <a href="#specs">Характеристики</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Колекція 2026</span>
+        <h1>Світло під вашим контролем</h1>
+        <p class="subtitle">
+          Вертикальні тканинні жалюзі у п’яти стриманих інтер’єрних відтінках: бежевому, синьому, коричневому, сірому та білому.
+        </p>
+        <a href="#colors" class="btn">Обрати колір</a>
+
+        <div class="hero-swatches" aria-label="Швидкий вибір кольору">
+          <span class="hero-swatches-label">Відтінок:</span>
+          <button class="swatch-dot active" data-color="beige" style="background:#d6c7b2" title="Бежевий" aria-label="Бежевий"></button>
+          <button class="swatch-dot" data-color="blue" style="background:#3b5978" title="Синій" aria-label="Синій"></button>
+          <button class="swatch-dot" data-color="brown" style="background:#6b4f3a" title="Коричневий" aria-label="Коричневий"></button>
+          <button class="swatch-dot" data-color="grey" style="background:#8c9298" title="Сірий" aria-label="Сірий"></button>
+          <button class="swatch-dot" data-color="white" style="background:#f0efe9" title="Білий" aria-label="Білий"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Scroll-driven section -->
+    <section class="story-section" id="story">
+      <div class="story-step">
+        <div class="story-card">
+          <span class="eyebrow">01 / Механіка</span>
+          <h2>Плавний поворот ламелей</h2>
+          <p>Кожна ламель повертається синхронно на кут до 180°, дозволяючи м’яко розсіювати денне світло або повністю захищати простір від відблисків.</p>
+        </div>
+      </div>
+      <div class="story-step right">
+        <div class="story-card">
+          <span class="eyebrow">02 / Архітектура</span>
+          <h2>Тонкий алюмінієвий карниз</h2>
+          <p>Лаконічний верхній профіль з прихованими бігунками витримує щоденне навантаження та легко інтегрується в ніші чи на стелю.</p>
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="story-card">
+          <span class="eyebrow">03 / Текстура</span>
+          <h2>Тканина з пиловідштовхувальним просоченням</h2>
+          <p>Матова фактура не вигоряє на сонці, тримає чітку вертикальну форму завдяки нижнім тягарцям і просто очищується сухою щіткою.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features -->
+    <section id="features">
+      <div class="section-header">
+        <span class="eyebrow">Деталі</span>
+        <h2>Створено для дому та офісу</h2>
+        <p>Проста конструкція, яка точно працює з природним освітленням і візуально витягує простір.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-num">01</span>
+          <h3>5 базових кольорів</h3>
+          <p>Бежевий, синій, коричневий, сірий та білий — палітра, що гармонійно поєднується з деревом, бетоном і текстилем.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <h3>Плавне регулювання</h3>
+          <p>Ланцюжок повороту дозволяє точно дозувати потік світла, а шнур повністю зсуває полотно вбік.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <h3>Стабільна геометрія</h3>
+          <p>Нижні обважнювачі та з’єднувальний ланцюжок утримують ламелі рівно навіть при легкому протязі.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">04</span>
+          <h3>Універсальний монтаж</h3>
+          <p>Кріплення можливе на стелю, стіну або у віконний отвір на кронштейнах із комплекту.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Color Variants -->
+    <section id="colors">
+      <div class="section-header">
+        <span class="eyebrow">Палітра</span>
+        <h2>Приміряйте колір у 3D</h2>
+        <p>Оберіть відтінок і покрутіть повзунок, щоб побачити, як тканина працює під різним кутом світла.</p>
+      </div>
+      <div class="colors-panel">
+        <div class="config-card">
+          <div id="active-color-name" style="font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:500;">Бежевий</div>
+          <div style="font-size:0.88rem;color:var(--muted);margin-top:0.25rem;">Матова тканина • 89 / 127 мм</div>
+
+          <div class="color-list" role="radiogroup" aria-label="Вибір кольору жалюзі">
+            <button class="color-btn active" data-color="beige">
+              <span class="color-btn-left"><span class="color-chip" style="background:#d6c7b2"></span>Бежевий</span>
+              <span class="color-code">#D6C7B2</span>
+            </button>
+            <button class="color-btn" data-color="blue">
+              <span class="color-btn-left"><span class="color-chip" style="background:#3b5978"></span>Синій</span>
+              <span class="color-code">#3B5978</span>
+            </button>
+            <button class="color-btn" data-color="brown">
+              <span class="color-btn-left"><span class="color-chip" style="background:#6b4f3a"></span>Коричневий</span>
+              <span class="color-code">#6B4F3A</span>
+            </button>
+            <button class="color-btn" data-color="grey">
+              <span class="color-btn-left"><span class="color-chip" style="background:#8c9298"></span>Сірий</span>
+              <span class="color-code">#8C9298</span>
+            </button>
+            <button class="color-btn" data-color="white">
+              <span class="color-btn-left"><span class="color-chip" style="background:#f0efe9"></span>Білий</span>
+              <span class="color-code">#F0EFE9</span>
+            </button>
+          </div>
+
+          <div class="angle-control">
+            <label for="angle-slider">
+              <span>Кут повороту ламелей</span>
+              <span id="angle-value">18°</span>
+            </label>
+            <input id="angle-slider" type="range" min="0" max="82" value="18" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Specs -->
+    <section id="specs">
+      <div class="section-header">
+        <span class="eyebrow">Специфікація</span>
+        <h2>Технічні характеристики</h2>
+      </div>
+      <div class="specs-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th>Тип конструкції</th>
+              <td>Вертикальні тканинні жалюзі</td>
+            </tr>
+            <tr>
+              <th>Ширина ламелі</th>
+              <td>89 мм або 127 мм</td>
+            </tr>
+            <tr>
+              <th>Доступні кольори</th>
+              <td>Бежевий, синій, коричневий, сірий, білий</td>
+            </tr>
+            <tr>
+              <th>Матеріал карниза</th>
+              <td>Алюміній (порошкове фарбування)</td>
+            </tr>
+            <tr>
+              <th>Тип керування</th>
+              <td>Ручне (ланцюжок повороту + шнур розсуву)</td>
+            </tr>
+            <tr>
+              <th>Світлопропускання</th>
+              <td>[уточнити: напівзатемнення / blackout]</td>
+            </tr>
+            <tr>
+              <th>Ціна за м²</th>
+              <td>[уточнити: ціна]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA -->
+    <section class="cta-section">
+      <div class="cta-card">
+        <span class="eyebrow">Замовлення</span>
+        <h2>Готові оновити вікна?</h2>
+        <p>Оберіть один із 5 базових кольорів, а ми виготовимо жалюзі точно за вашими розмірами.</p>
+        <a href="#colors" class="btn">Замовити замір</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 AURA Blinds. Всі права захищено.
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      const container = document.getElementById('canvas-container');
+      const fallback = document.getElementById('webgl-fallback');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const PALETTE = {
+        beige: { name: 'Бежевий', hex: '#d6c7b2', accent: '#7a5c43', accentHover: '#614732' },
+        blue:  { name: 'Синій', hex: '#3b5978', accent: '#2e4a66', accentHover: '#22384f' },
+        brown: { name: 'Коричневий', hex: '#6b4f3a', accent: '#5d422f', accentHover: '#473223' },
+        grey:  { name: 'Сірий', hex: '#8c9298', accent: '#565c63', accentHover: '#3e4349' },
+        white: { name: 'Білий', hex: '#f0efe9', accent: '#6d6961', accentHover: '#524f49' }
+      };
+
+      // Check WebGL availability
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        fallback.style.display = 'flex';
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0.4, 0.15, 7.6);
+
+      // Synthetic environment map via PMREM
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xf4f1eb);
+      const envLight1 = new THREE.Mesh(new THREE.SphereGeometry(2, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      envLight1.position.set(6, 6, 4);
+      envScene.add(envLight1);
+      const envLight2 = new THREE.Mesh(new THREE.SphereGeometry(2, 16, 16), new THREE.MeshBasicMaterial({ color: 0xdce6f2 }));
+      envLight2.position.set(-6, -2, 3);
+      envScene.add(envLight2);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+
+      // 3-point studio lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff4e4, 1.15);
+      keyLight.position.set(4.5, 5.5, 5.0);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 20;
+      keyLight.shadow.camera.left = -4;
+      keyLight.shadow.camera.right = 4;
+      keyLight.shadow.camera.top = 4;
+      keyLight.shadow.camera.bottom = -4;
+      keyLight.shadow.radius = 4;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xd9e8ff, 0.55);
+      fillLight.position.set(-5, 2, 3);
+      scene.add(fillLight);
+
+      const rimLight = new THREE.DirectionalLight(0xffffff, 0.7);
+      rimLight.position.set(0, 3, -5);
+      scene.add(rimLight);
+
+      // Soft contact shadow plane
+      const shadowGeo = new THREE.PlaneGeometry(14, 14);
+      const shadowMat = new THREE.ShadowMaterial({ opacity: 0.14 });
+      const shadowFloor = new THREE.Mesh(shadowGeo, shadowMat);
+      shadowFloor.rotation.x = -Math.PI / 2;
+      shadowFloor.position.y = -2.2;
+      shadowFloor.receiveShadow = true;
+      scene.add(shadowFloor);
+
+      // --- Procedural 3D Vertical Blinds Group ---
+      const blindsGroup = new THREE.Group();
+      scene.add(blindsGroup);
+
+      const isMobile = window.innerWidth < 768;
+      blindsGroup.position.set(isMobile ? 0 : 1.55, 0.05, 0);
+      blindsGroup.rotation.y = isMobile ? -0.1 : -0.28;
+
+      // Top aluminum rail (cornice)
+      const railWidth = 3.6;
+      const railMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe6e4e0,
+        metalness: 0.65,
+        roughness: 0.28,
+        clearcoat: 0.25
+      });
+      const railGeo = new THREE.BoxGeometry(railWidth, 0.16, 0.22);
+      const rail = new THREE.Mesh(railGeo, railMat);
+      rail.position.y = 1.85;
+      rail.castShadow = true;
+      rail.receiveShadow = true;
+      blindsGroup.add(rail);
+
+      // Decorative end caps
+      const capGeo = new THREE.BoxGeometry(0.06, 0.18, 0.24);
+      const capMat = new THREE.MeshPhysicalMaterial({ color: 0xbcb9b2, metalness: 0.4, roughness: 0.4 });
+      const leftCap = new THREE.Mesh(capGeo, capMat);
+      leftCap.position.set(-railWidth / 2 - 0.02, 1.85, 0);
+      const rightCap = new THREE.Mesh(capGeo, capMat);
+      rightCap.position.set(railWidth / 2 + 0.02, 1.85, 0);
+      blindsGroup.add(leftCap, rightCap);
+
+      // Slat fabric material (shared so color switches smoothly)
+      const slatMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(PALETTE.beige.hex),
+        roughness: 0.82,
+        metalness: 0.02,
+        clearcoat: 0.05,
+        sheen: 0.35
+      });
+
+      const slatCount = 13;
+      const slatHeight = 3.65;
+      const slatWidth = 0.27;
+      const slatDepth = 0.018;
+      const spacing = (railWidth - 0.42) / (slatCount - 1);
+
+      const slatGeo = new THREE.BoxGeometry(slatWidth, slatHeight, slatDepth);
+      const runnerGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.11, 12);
+      const runnerMat = new THREE.MeshStandardMaterial({ color: 0xd0cec8, roughness: 0.4, metalness: 0.3 });
+      const weightGeo = new THREE.BoxGeometry(slatWidth - 0.02, 0.06, slatDepth + 0.006);
+      const weightMat = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: 0.5 });
+
+      const slatPivots = [];
+      let manualAngleDeg = 18;
+
+      for (let i = 0; i < slatCount; i++) {
+        const pivot = new THREE.Group();
+        const x = -((railWidth - 0.42) / 2) + i * spacing;
+        pivot.position.set(x, 1.77, 0);
+
+        const runner = new THREE.Mesh(runnerGeo, runnerMat);
+        runner.position.y = 0.02;
+        pivot.add(runner);
+
+        const slat = new THREE.Mesh(slatGeo, slatMat);
+        slat.position.y = -(slatHeight / 2) - 0.03;
+        slat.castShadow = true;
+        slat.receiveShadow = true;
+        pivot.add(slat);
+
+        const weight = new THREE.Mesh(weightGeo, weightMat);
+        weight.position.y = -slatHeight + 0.03;
+        pivot.add(weight);
+
+        pivot.rotation.y = THREE.MathUtils.degToRad(manualAngleDeg);
+        blindsGroup.add(pivot);
+        slatPivots.push(pivot);
+      }
+
+      // Bottom connecting chain
+      const chainGeo = new THREE.CylinderGeometry(0.006, 0.006, railWidth - 0.36, 8);
+      chainGeo.rotateZ(Math.PI / 2);
+      const chainMat = new THREE.MeshStandardMaterial({ color: 0xe8e6e1, roughness: 0.45 });
+      const chain = new THREE.Mesh(chainGeo, chainMat);
+      chain.position.set(0, -1.86, 0);
+      blindsGroup.add(chain);
+
+      // Control cord on right side
+      const cordGeo = new THREE.CylinderGeometry(0.008, 0.008, 2.2, 8);
+      const cord = new THREE.Mesh(cordGeo, chainMat);
+      cord.position.set(railWidth / 2 - 0.08, 0.68, 0.05);
+      blindsGroup.add(cord);
+
+      const tasselGeo = new THREE.CylinderGeometry(0.025, 0.038, 0.14, 16);
+      const tassel = new THREE.Mesh(tasselGeo, weightMat);
+      tassel.position.set(railWidth / 2 - 0.08, -0.45, 0.05);
+      blindsGroup.add(tassel);
+
+      // --- Interaction: Color Switcher ---
+      const activeColorLabel = document.getElementById('active-color-name');
+      const allColorButtons = document.querySelectorAll('[data-color]');
+
+      function setColor(key) {
+        const entry = PALETTE[key];
+        if (!entry) return;
+
+        allColorButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.color === key);
+        });
+        activeColorLabel.textContent = entry.name;
+
+        document.documentElement.style.setProperty('--accent', entry.accent);
+        document.documentElement.style.setProperty('--accent-hover', entry.accentHover);
+
+        const targetColor = new THREE.Color(entry.hex);
+        gsap.to(slatMat.color, {
+          r: targetColor.r,
+          g: targetColor.g,
+          b: targetColor.b,
+          duration: 0.45,
+          ease: 'power2.out'
+        });
+      }
+
+      allColorButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setColor(btn.dataset.color));
+      });
+
+      // --- Interaction: Angle Slider ---
+      const angleSlider = document.getElementById('angle-slider');
+      const angleValue = document.getElementById('angle-value');
+
+      angleSlider.addEventListener('input', (e) => {
+        manualAngleDeg = Number(e.target.value);
+        angleValue.textContent = manualAngleDeg + '°';
+        const rad = THREE.MathUtils.degToRad(manualAngleDeg);
+        slatPivots.forEach((pivot) => {
+          gsap.to(pivot.rotation, { y: rad, duration: 0.25, ease: 'power1.out' });
+        });
+      });
+
+      // --- GSAP ScrollTrigger Animations ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray('.story-card').forEach((card) => {
+        gsap.to(card, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 80%',
+            end: 'top 45%',
+            scrub: 0.5
+          }
+        });
+      });
+
+      if (!prefersReducedMotion) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1
+          }
+        });
+
+        tl.to(blindsGroup.rotation, { y: 0.35, duration: 0.45 }, 0)
+          .to(blindsGroup.position, { x: isMobile ? 0 : -1.35, z: 0.5, duration: 0.45 }, 0)
+          .to(blindsGroup.rotation, { y: -0.25, duration: 0.55 }, 0.45)
+          .to(blindsGroup.position, { x: isMobile ? 0 : 1.55, z: 0.1, duration: 0.55 }, 0.45);
+      }
+
+      // --- Pointer Parallax & Idle Animation ---
+      let targetRotX = 0;
+      let targetRotY = 0;
+      const clock = new THREE.Clock();
+
+      if (!prefersReducedMotion) {
+        window.addEventListener('pointermove', (e) => {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          targetRotY = nx * 0.08;
+          targetRotX = ny * 0.05;
+        }, { passive: true });
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if (!prefersReducedMotion) {
+          blindsGroup.position.y = 0.05 + Math.sin(t * 0.9) * 0.04;
+          camera.position.x += (0.4 + targetRotY * 2.2 - camera.position.x) * 0.05;
+          camera.position.y += (0.15 - targetRotX * 1.4 - camera.position.y) * 0.05;
+          camera.lookAt(blindsGroup.position.x * 0.25, 0, 0);
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // Resize handling
+      window.addEventListener('resize', () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      });
+    })();
+  </script>
+</body>
+</html>
